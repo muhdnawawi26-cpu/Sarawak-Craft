@@ -124,6 +124,7 @@ export async function listMembers(env, url) {
   });
 }
 
+//edited on 18/12/2027
 export async function setMemberStatus(request, env, admin, id) {
   const { status } = await readJson(request);
   if (!['active', 'suspended'].includes(status)) throw new HttpError(400, 'Status must be active or suspended.');
@@ -131,12 +132,16 @@ export async function setMemberStatus(request, env, admin, id) {
   const member = await env.DB.prepare("SELECT id, status FROM users WHERE id = ? AND role = 'member'").bind(id).first();
   if (!member) throw new HttpError(404, 'Member not found.');
 
-  await env.DB.batch([
+  const statements = [
     env.DB.prepare('UPDATE users SET status = ? WHERE id = ?').bind(status, member.id),
+  ];
+  if (status === 'suspended') {
     // A suspended member is logged out everywhere straight away.
-    env.DB.prepare('DELETE FROM sessions WHERE user_id = ? AND ? = ?').bind(member.id, status, 'suspended'),
-    auditStatement(env, admin.id, 'member.status', 'user', member.id, member.status, status),
-  ]);
+    statements.push(env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(member.id));
+  }
+  statements.push(auditStatement(env, admin.id, 'member.status', 'user', member.id, member.status, status));
+
+  await env.DB.batch(statements);
   return json({ ok: true });
 }
 
