@@ -10,9 +10,11 @@ const PAGE_SIZE = 8;
 
 const SORT_OPTIONS = [
   { value: 'popular', label: 'Most Popular' },
+  { value: 'newest', label: 'Newest' },
   { value: 'rating', label: 'Top Rated' },
   { value: 'price_asc', label: 'Price: Low to High' },
   { value: 'price_desc', label: 'Price: High to Low' },
+  { value: 'name', label: 'Name: A to Z' },
 ];
 
 const PRICE_RANGES = [
