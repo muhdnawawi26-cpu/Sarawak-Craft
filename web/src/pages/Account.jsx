@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Heart, LayoutDashboard, LogOut, Package } from 'lucide-react';
 import { checkContact, checkPassword, STATES } from '../../../shared/validation.js';
 import { api, ApiError } from '../api';
@@ -208,11 +208,13 @@ function Orders() {
 export default function Account() {
   const { user, ready, logout } = useAuth();
   const { wishlist, showToast } = useShop();
+  const navigate = useNavigate();
 
   if (!ready) return <p className="container-page py-20 text-center text-muted">Loading…</p>;
   if (!user) return <Navigate to="/login?next=/account" replace />;
 
   async function signOut() {
+    navigate('/'); // leave first, or the logged-out check above sends us to /login
     await logout();
     showToast('You have logged out.', 'info');
   }

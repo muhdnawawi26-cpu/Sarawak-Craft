@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { ChevronDown, Heart, Menu, Search, ShoppingCart, User, X } from 'lucide-react';
+import { ChevronDown, Heart, LogOut, Menu, Search, ShoppingCart, User, X } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
 import { useAuth } from '../context/AuthContext';
 import { formatPrice } from '../format';
@@ -153,8 +153,73 @@ function DesktopNav() {
   );
 }
 
+// Logs out, tells the visitor, and goes back to the home page.
+function useSignOut() {
+  const { logout } = useAuth();
+  const { showToast } = useShop();
+  const navigate = useNavigate();
+  return async function signOut() {
+    // Leave first: a members-only page would otherwise send the logged-out visitor to /login.
+    navigate('/');
+    try {
+      await logout();
+      showToast('You have logged out.', 'info');
+    } catch {
+      showToast('Could not log out. Please try again.', 'info');
+    }
+  };
+}
+
+// The person icon: a plain "Log in" link for guests, a small menu with Log Out for signed-in users.
+function AccountMenu() {
+  const { user } = useAuth();
+  const signOut = useSignOut();
+
+  if (!user) {
+    return (
+      <Link to="/login" className="icon-btn" aria-label="Log in">
+        <User size={22} />
+      </Link>
+    );
+  }
+
+  const home = user.role === 'admin' ? { to: '/admin', label: 'Admin Dashboard' } : { to: '/account', label: 'My Account' };
+  return (
+    <div className="group relative">
+      <Link to={home.to} className="icon-btn" aria-label={`My account (${user.fullName})`} aria-haspopup="true">
+        <User size={22} />
+      </Link>
+      <div className="invisible absolute top-full right-0 z-50 pt-2 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+        <div className="card w-56 overflow-hidden py-2">
+          <p className="truncate px-4 pt-1 pb-2 text-xs text-muted">Signed in as {user.fullName}</p>
+          <Link to={home.to} onClick={(event) => event.currentTarget.blur()} className="block px-4 py-2 text-sm text-cocoa hover:bg-ivory hover:text-maroon">
+            {home.label}
+          </Link>
+          {user.role === 'admin' && (
+            <Link to="/account" onClick={(event) => event.currentTarget.blur()} className="block px-4 py-2 text-sm text-cocoa hover:bg-ivory hover:text-maroon">
+              My Profile
+            </Link>
+          )}
+          <button
+            type="button"
+            onClick={(event) => {
+              event.currentTarget.blur();
+              signOut();
+            }}
+            className="flex w-full cursor-pointer items-center gap-2 border-t border-beige px-4 py-2 text-left text-sm text-cocoa hover:bg-ivory hover:text-maroon"
+          >
+            <LogOut size={16} /> Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function MobileMenu() {
   const { categories } = useShop();
+  const { user } = useAuth();
+  const signOut = useSignOut();
   const NAV_ITEMS = buildNavItems(categories);
   return (
     <nav aria-label="Mobile" className="container-page max-h-[70vh] overflow-y-auto border-t border-beige pb-6 lg:hidden">
@@ -181,6 +246,13 @@ function MobileMenu() {
             )}
           </li>
         ))}
+        {user && (
+          <li className="py-2">
+            <button type="button" onClick={signOut} className="flex w-full cursor-pointer items-center gap-2 py-2 text-left font-display text-lg text-ink hover:text-maroon">
+              <LogOut size={20} /> Log Out
+            </button>
+          </li>
+        )}
       </ul>
     </nav>
   );
@@ -188,7 +260,6 @@ function MobileMenu() {
 
 export default function Header() {
   const { cartCount, wishlist, setCartOpen } = useShop();
-  const { user } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -233,9 +304,7 @@ export default function Header() {
         </div>
 
         <div className="relative z-10 ml-auto flex items-center sm:gap-1 lg:ml-0">
-          <Link to={user ? (user.role === 'admin' ? '/admin' : '/account') : '/login'} className="icon-btn" aria-label={user ? `My account (${user.fullName})` : 'Log in'}>
-            <User size={22} />
-          </Link>
+          <AccountMenu />
           <Link to="/wishlist" className="icon-btn" aria-label={`Wishlist, ${wishlist.length} items`}>
             <Heart size={22} />
             {wishlist.length > 0 && <span className="badge-count">{wishlist.length}</span>}

@@ -16,7 +16,7 @@ flowchart LR
   W -. "if RESEND_API_KEY is set" .-> M
 ```
 
-Only requests that start with `/api/` reach the Worker (`run_worker_first` in `wrangler.jsonc`). Every other URL is a static file or the single-page app.
+Every request reaches the Worker first (`run_worker_first: true` in `wrangler.jsonc`). Plain HTTP is redirected to HTTPS with a 308, URLs that start with `/api/` go to the router, and every other URL is handed to the static files or the single-page app through the `ASSETS` binding.
 
 ## Folder map
 

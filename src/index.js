@@ -1,5 +1,6 @@
-// Sarawak Craft API (Cloudflare Worker). Static pages are served from ./dist by Cloudflare;
-// only requests starting with /api/ reach this file (see run_worker_first in wrangler.jsonc).
+// Sarawak Craft API (Cloudflare Worker). Every request reaches this file first (run_worker_first in
+// wrangler.jsonc): plain HTTP is redirected to HTTPS, /api/ paths go to the router below, and
+// everything else is handed to the built React pages in ./dist through the ASSETS binding.
 import { checkCsrf, findSession, requireAdmin, requireLogin } from './lib/auth.js';
 import { HttpError, json } from './lib/http.js';
 import * as admin from './routes/admin.js';
@@ -82,6 +83,14 @@ async function handle(request, env) {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    // Force HTTPS on the live site (local development on localhost stays on plain HTTP).
+    // 308 keeps the method and body, so a POST is not turned into a GET.
+    if (url.protocol === 'http:' && !['localhost', '127.0.0.1'].includes(url.hostname)) {
+      url.protocol = 'https:';
+      return Response.redirect(url.toString(), 308);
+    }
+    if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
     try {
       return await handle(request, env);
     } catch (error) {

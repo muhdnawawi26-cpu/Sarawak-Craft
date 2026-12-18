@@ -1,7 +1,8 @@
-import { Link, NavLink, Navigate, Outlet } from 'react-router-dom';
-import { ClipboardList, FolderTree, LayoutDashboard, Package, ScrollText, Users } from 'lucide-react';
+import { Link, NavLink, Navigate, Outlet, useNavigate } from 'react-router-dom';
+import { ClipboardList, FolderTree, LayoutDashboard, LogOut, Package, ScrollText, Users } from 'lucide-react';
 import PageHeader from '../../components/PageHeader';
 import { useAuth } from '../../context/AuthContext';
+import { useShop } from '../../context/ShopContext';
 
 const LINKS = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -14,7 +15,20 @@ const LINKS = [
 
 // Hiding this page is only for convenience: every admin API call is checked again on the server.
 export default function AdminLayout() {
-  const { user, ready } = useAuth();
+  const { user, ready, logout } = useAuth();
+  const { showToast } = useShop();
+  const navigate = useNavigate();
+
+  async function signOut() {
+    navigate('/'); // leave the admin area first, or the logged-out check below sends us to /login
+    try {
+      await logout();
+      showToast('You have logged out.', 'info');
+    } catch {
+      showToast('Could not log out. Please try again.', 'info');
+    }
+  }
+
   if (!ready) return <p className="container-page py-20 text-center text-muted">Loading…</p>;
   if (!user) return <Navigate to="/login?next=/admin" replace />;
   if (user.role !== 'admin') {
@@ -45,6 +59,13 @@ export default function AdminLayout() {
               <Icon size={18} /> {label}
             </NavLink>
           ))}
+          <button
+            type="button"
+            onClick={signOut}
+            className="flex shrink-0 cursor-pointer items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-medium text-cocoa transition hover:bg-beige lg:mt-4"
+          >
+            <LogOut size={18} /> Log Out
+          </button>
         </nav>
         <div className="min-w-0">
           <Outlet />
