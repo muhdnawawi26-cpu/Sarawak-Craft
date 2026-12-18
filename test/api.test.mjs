@@ -378,6 +378,28 @@ test('T3 order flow: invalid status moves are rejected, cancelling gives the sto
 
 /* ---------- failure / error handling ---------- */
 
+test('T4 business rules R11 and R12: minimum order RM 40, at most 2 of a low-stock product', async () => {
+  const admin = await newAdmin();
+  const cheap = await createProduct(admin, 20, 39.9);
+  const low = await createProduct(admin, 5);
+  const member = await newMember();
+
+  // R11: RM 39.90 is below the minimum, RM 79.80 is fine.
+  const small = await member.call('POST', '/api/checkout', checkoutBody([{ id: cheap, quantity: 1 }]));
+  assert.equal(small.status, 409);
+  assert.match(small.data.error, /minimum order/i);
+  assert.equal(await stockOf(cheap), 20);
+  assert.equal((await member.call('POST', '/api/checkout', checkoutBody([{ id: cheap, quantity: 2 }]))).status, 201);
+
+  // R12: with only 5 left, 3 units are refused and 2 are allowed.
+  const greedy = await member.call('POST', '/api/checkout', checkoutBody([{ id: low, quantity: 3 }]));
+  assert.equal(greedy.status, 409);
+  assert.match(greedy.data.error, /at most 2/);
+  assert.equal(await stockOf(low), 5);
+  assert.equal((await member.call('POST', '/api/checkout', checkoutBody([{ id: low, quantity: 2 }]))).status, 201);
+  assert.equal(await stockOf(low), 3);
+});
+
 test('E1 bad requests get clear errors without technical details', async () => {
   const member = await newMember();
   const broken = await member.call('POST', '/api/checkout', '{not json', { raw: true });
