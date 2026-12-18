@@ -58,7 +58,7 @@ For front-end work with hot reload, keep `npm run api` running and, in a second 
 | `npm run api` | Worker + local D1 + built site on port 8787 |
 | `npm run db:reset` | Recreate the local database (stop `npm run api` first) |
 | `npm run seed` | Regenerate `migrations/0002_seed.sql` from `scripts/make-seed.mjs` |
-| `npm test` | 24 API tests (needs `npm run api` running) |
+| `npm test` | 25 API tests (needs `npm run api` running) |
 | `npm run export-db` | Write `docs/database-export.sql` |
 
 ## Deploy
@@ -81,7 +81,7 @@ Optional: `npx wrangler secret put RESEND_API_KEY` delivers emails for real thro
 | [docs/trace-sheets/](docs/trace-sheets/README.md) | One-page viva trace sheet per member (browser → request → server → SQL → response) |
 | [docs/ERD.md](docs/ERD.md) | Entity relationship diagram (12 tables) |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture diagram, request trace, order flow, business rules, security measures |
-| [docs/TESTING.md](docs/TESTING.md) | 24 documented tests and results |
+| [docs/TESTING.md](docs/TESTING.md) | 25 documented tests and results |
 | [docs/AI_USAGE.md](docs/AI_USAGE.md) | AI and Third-Party Usage Report |
 | [docs/CONTRIBUTION.md](docs/CONTRIBUTION.md) | Contribution statement |
 | [docs/database-export.sql](docs/database-export.sql) | Database export (schema + starting data) |
