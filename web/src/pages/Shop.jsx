@@ -43,6 +43,7 @@ export default function Shop() {
   // The products on this page, fetched from our own API every time a filter changes (no page reload).
   const [result, setResult] = useState({ items: [], total: 0, pages: 1 });
   const [status, setStatus] = useState('loading'); // loading | ready | error
+  const [retryKey, setRetryKey] = useState(0);
 
   const query = searchParams.get('q') || '';
   const categorySlug = searchParams.get('category') || '';
@@ -72,7 +73,7 @@ export default function Shop() {
     return () => {
       cancelled = true;
     };
-  }, [query, categorySlug, sort, page, priceRange.minPrice, priceRange.maxPrice]);
+  }, [query, categorySlug, sort, page, priceRange.minPrice, priceRange.maxPrice, retryKey]);
 
   // Changing a filter always goes back to page 1.
   function updateParam(key, value, defaultValue = '') {
@@ -183,8 +184,15 @@ export default function Shop() {
             <div className="card px-6 py-12 text-center">
               <p className="font-display text-xl text-ink">We could not load the products</p>
               <p className="mt-2 text-sm text-muted">Please check your connection and try again.</p>
-            </div>
-          )}
+              <button
+              type="button"
+              onClick={() => setRetryKey((count) => count + 1)}
+              className="btn btn-primary mt-6"
+              >
+                Try Again
+                </button>
+                </div>
+              )}
 
           {status === 'ready' && result.items.length === 0 && (
             <div className="card flex flex-col items-center px-6 py-16 text-center">
