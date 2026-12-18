@@ -1,14 +1,14 @@
 # Testing Report
 
-24 automated API tests in [`test/api.test.mjs`](../test/api.test.mjs) plus a browser run of the full shopping and admin flow.
+25 automated API tests in [`test/api.test.mjs`](../test/api.test.mjs) plus a browser run of the full shopping and admin flow.
 
 ```
 npm run db:reset      # fresh local database (stop `npm run api` first)
 npm run api           # start the Worker on http://localhost:8787
-npm test              # run the 24 tests
+npm test              # run the 25 tests
 ```
 
-**Result of the last run: 24 passed, 0 failed** – the raw output is in [`test-results.txt`](test-results.txt).
+**Result of the last run: 25 passed, 0 failed** – the raw output is in [`test-results.txt`](test-results.txt).
 The browser walkthrough (home, search, pagination, register, checkout, receipt, account, admin dashboard, product form, mobile width) also passed with no console errors; screenshots are in [`evidence/`](evidence/).
 
 The brief requires 15 tests (F1–F5, B1–B3, S1–S3, T1–T2, E1–E2), each with an owner. Owners and a crosswalk from the IDs below to the brief's IDs are in [TASK_DIVISION.md](TASK_DIVISION.md#test-split-15-tests). Owners run their tests on the live site and send filled rows with screenshots to Xav; screenshots go in `evidence/`.
@@ -51,6 +51,7 @@ Test accounts (also in the README): admin `admin@sarawakcraft.example` / `Admin@
 | T1 | Transaction | Prevent overselling when two users buy the last unit | Product with stock 1; two members | Both check out the same moment (`Promise.all`) | quantity 1 each | One 201 and one 409; stock is 0, never negative | As expected | Pass | T1 |
 | T2 | Transaction / rules | Checkout is one transaction; rules R1, R2, R4 | Products with stock 20 and 1 | 1. Order 2 of the plentiful product and 5 of the scarce one. 2. Quantity 11. 3. Cash on delivery above RM 500. 4. Three FPX orders in a row | See test | First is 409 and **no order exists and neither stock changed**; quantity 11 → 409; COD → 409; the third unpaid order → 409 | As expected | Pass | T2 |
 | T3 | Business rule | Order flow: reject invalid transitions; cancelling returns stock once | Confirmed order of 4 units | Confirmed → Completed; → Processing → Completed → Processing; member cancels another order twice | stock 10 | Skipping is 409; Completed is final (409); cancelling gives back the units exactly once | As expected | Pass | T3 |
+| T4 | Business rules R11, R12 | Minimum order RM 40 before delivery; at most 2 units of a product with 5 or fewer left | Product at RM 39.90 (stock 20); product with stock 5 | 1. Buy 1 × RM 39.90. 2. Buy 2. 3. Buy 3 of the low-stock product. 4. Buy 2 | RM 39.90; stock 5 | 1 → 409 "minimum order", stock unchanged; 2 → 201; 3 → 409 "at most 2", stock unchanged; 4 → 201, stock 3 | As expected | Pass | T4 |
 
 ## Failure / error handling
 
