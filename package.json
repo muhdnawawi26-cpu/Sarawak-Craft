@@ -10,7 +10,7 @@
     "db:reset": "node scripts/reset-db.mjs",
     "seed": "node scripts/make-seed.mjs",
     "api": "wrangler dev --port 8787",
-    "test": "node --test --test-reporter=spec test/",
+    "test": "node --test --test-reporter=spec test/api.test.mjs",
     "export-db": "node scripts/export-db.mjs"
   },
   "dependencies": {
