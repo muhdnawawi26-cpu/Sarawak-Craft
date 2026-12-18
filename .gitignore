@@ -1,0 +1,14 @@
+# local Wrangler state, cache and local database
+.wrangler/
+
+# local secrets
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+
+node_modules/
+
+# Vite build output
+dist/
+.wrangler-dev.log

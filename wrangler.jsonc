@@ -1,0 +1,11 @@
+{
+  "name": "sarawakcraft",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01",
+  "vars": { "MAIL_FROM": "Sarawak Craft <orders@sarawakcraft.example>" },
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "sarawakcraft-db", "database_id": "76af97fb-aac6-4476-9eea-50e438e35049", "migrations_dir": "migrations" }
+  ],
+  "kv_namespaces": [{ "binding": "UPLOADS", "id": "6a58793b8aff434e858c4e5bd65c718e" }]
+}

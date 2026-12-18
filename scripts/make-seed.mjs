@@ -1,0 +1,129 @@
+// Generates migrations/0002_seed.sql: categories, artisans, 22 products, tags, demo accounts and
+// some past orders (so the admin charts have data to show).
+//   node scripts/make-seed.mjs
+// Run `npm run db:reset` afterwards to rebuild the local database from the migrations.
+import { pbkdf2Sync, randomBytes } from 'node:crypto';
+import { writeFileSync } from 'node:fs';
+import { artisans } from '../web/src/data/artisans.js';
+import { categories } from './seed-categories.js';
+import { products as baseProducts } from './seed-products.js';
+
+// Same format as the Worker: pbkdf2$<iterations>$<salt>$<hash>, all base64.
+function hashPassword(password) {
+  const salt = randomBytes(16);
+  const hash = pbkdf2Sync(password, salt, 100000, 32, 'sha256');
+  return `pbkdf2$100000$${salt.toString('base64')}$${hash.toString('base64')}`;
+}
+
+const q = (value) => `'${String(value).replace(/'/g, "''")}'`;
+
+// Extra products so the shop has at least 20 (some share a photo with a bigger sibling).
+const extraProducts = [
+  { id: 'pua-kumbu-table-runner', name: 'Pua Kumbu Table Runner', category: 'textiles-fabrics', price: 189.9, rating: 4.8, reviews: 19, image: '/photos/pua-ceremonial-cloth.jpg', artisanId: 'rinda-jimbun', materials: 'Cotton, natural dyes', size: '40 cm x 150 cm', featured: false, description: 'A narrow pua kumbu-inspired runner that brings the bands of Iban motifs to the dining table.' },
+  { id: 'beaded-choker-necklace', name: 'Beaded Choker Necklace', category: 'beaded-accessories', price: 48, rating: 4.6, reviews: 33, image: '/photos/beaded-necklace.jpg', artisanId: 'juliana-lah', materials: 'Glass beads, cotton cord', size: '36 cm length', featured: false, description: 'A short, snug choker strung in the same yellow, black and white pattern as the long Iban necklace.' },
+  { id: 'mini-hornbill-carving', name: 'Mini Hornbill Carving', category: 'wood-carvings', price: 38, rating: 4.7, reviews: 27, image: '/photos/hornbill-carving.jpg', artisanId: 'gabriel-lasah', materials: 'Wood, hand-painted finish', size: '12 cm long', featured: false, description: 'A desk-sized hornbill carved from one block of wood, a small keepsake of the Land of the Hornbills.' },
+  { id: 'beaded-coaster-set', name: 'Beaded Coaster Set', category: 'traditional-handicrafts', price: 42, rating: 4.5, reviews: 16, image: '/photos/beaded-basket.jpg', artisanId: 'juliana-lah', materials: 'Glass beads, woven base', size: 'Set of 4, 10 cm each', featured: false, description: 'Four round coasters worked in beadwork patterns, a small way to use heritage crafts every day.' },
+  { id: 'mini-sape-keepsake', name: 'Mini Sape Keepsake', category: 'cultural-souvenirs', price: 55, rating: 4.6, reviews: 21, image: '/photos/sape-lute.jpg', artisanId: 'gabriel-lasah', materials: 'Softwood, nylon strings', size: '30 cm long', featured: false, description: 'A small display sape, the boat-shaped lute of the Orang Ulu, made as a gift or shelf decoration.' },
+  { id: 'small-heirloom-jar', name: 'Small Heirloom Jar', category: 'pottery-ceramics', price: 120, rating: 4.7, reviews: 14, image: '/photos/heirloom-jar.jpg', artisanId: 'lim-siew-hua', materials: 'Glazed stoneware', size: '22 cm tall', featured: false, description: 'A smaller version of the Borneo heirloom jar, with the same relief pattern around the shoulder.' },
+  { id: 'horned-mask-small', name: 'Horned Mask (Small)', category: 'cultural-decorations', price: 78, rating: 4.5, reviews: 12, image: '/photos/mask-horned-detail.jpg', artisanId: 'norhayati-abang', materials: 'Wood, natural pigments', size: '24 cm tall', featured: false, description: 'A hand-painted wooden mask with curved horns, sized for a bookshelf or a small wall.' },
+];
+
+const products = [...baseProducts, ...extraProducts];
+
+// stock, and a few tags for each product (the many-to-many link)
+const stockById = {
+  'pua-kumbu-scarf': 18, 'iban-beaded-necklace': 25, 'beaded-sun-hat': 4, 'hornbill-wood-carving': 12,
+  'pua-kumbu-wall-hanging': 3, 'beaded-vest-panel': 6, 'round-beaded-basket': 14, 'betenun-woven-textile': 20,
+  'indigo-woven-cloth': 9, 'iban-motif-cloth': 11, 'carved-wooden-figures': 8, 'horned-wooden-mask': 5,
+  'wooden-mask-set': 7, 'handmade-sape-lute': 2, 'borneo-heirloom-jar': 0, 'pua-kumbu-table-runner': 15,
+  'beaded-choker-necklace': 30, 'mini-hornbill-carving': 40, 'beaded-coaster-set': 22, 'mini-sape-keepsake': 16,
+  'small-heirloom-jar': 10, 'horned-mask-small': 13,
+};
+const tagsByCategory = {
+  'textiles-fabrics': ['Handwoven', 'Iban', 'Natural dye'],
+  'beaded-accessories': ['Beadwork', 'Iban', 'Gift idea'],
+  'traditional-handicrafts': ['Beadwork', 'Home decor'],
+  'wood-carvings': ['Hand-carved', 'Gift idea'],
+  'cultural-souvenirs': ['Orang Ulu', 'Gift idea'],
+  'pottery-ceramics': ['Heirloom', 'Home decor'],
+  'cultural-decorations': ['Hand-carved', 'Home decor'],
+};
+const allTags = [...new Set(Object.values(tagsByCategory).flat())];
+
+const lines = ['-- Generated by scripts/make-seed.mjs. Do not edit by hand: change the script and run it again.', ''];
+
+categories.forEach((c, index) => {
+  lines.push(`INSERT INTO categories (id, slug, name, description, image) VALUES (${index + 1}, ${q(c.slug)}, ${q(c.name)}, ${q(c.description)}, ${q(c.image)});`);
+});
+for (const a of artisans) {
+  lines.push(`INSERT INTO artisans (id, name, craft, location) VALUES (${q(a.id)}, ${q(a.name)}, ${q(a.craft)}, ${q(a.location)});`);
+}
+allTags.forEach((tag, index) => lines.push(`INSERT INTO tags (id, name) VALUES (${index + 1}, ${q(tag)});`));
+
+for (const p of products) {
+  const categoryId = categories.findIndex((c) => c.slug === p.category) + 1;
+  lines.push(
+    `INSERT INTO products (id, category_id, artisan_id, name, description, price, stock, image, available, materials, size, featured, rating, reviews_count) VALUES (` +
+      `${q(p.id)}, ${categoryId}, ${q(p.artisanId)}, ${q(p.name)}, ${q(p.description)}, ${p.price}, ${stockById[p.id]}, ${q(p.image)}, 1, ${q(p.materials)}, ${q(p.size)}, ${p.featured ? 1 : 0}, ${p.rating}, ${p.reviews});`,
+  );
+  for (const tag of tagsByCategory[p.category]) {
+    lines.push(`INSERT INTO product_tags (product_id, tag_id) VALUES (${q(p.id)}, ${allTags.indexOf(tag) + 1});`);
+  }
+}
+
+// Demo accounts. These passwords are for the lecturer's test accounts only.
+const ADMIN_PASSWORD = 'Admin@Craft2026!';
+const MEMBER_PASSWORD = 'Member@Craft2026!';
+const members = [
+  ['Siti Aminah binti Ali', 'member@sarawakcraft.example', '0128765432', 'Lot 12, Jalan Muara Tuang', 'Kota Samarahan', '94300'],
+  ['Jonathan anak Embol', 'jonathan@sarawakcraft.example', '0138881122', 'No 8, Jalan Padungan', 'Kuching', '93100'],
+  ['Nurul Huda binti Karim', 'nurul@sarawakcraft.example', '0145551234', '22 Taman Sri Kenyalang', 'Sibu', '96000'],
+  ['Lee Wei Ming', 'weiming@sarawakcraft.example', '0167776655', 'Block C-3, Jalan Bintulu Utara', 'Bintulu', '97000'],
+  ['Dayang Farah binti Awang', 'farah@sarawakcraft.example', '0119990011', 'No 5, Lorong Pantai Miri', 'Miri', '98000'],
+  ['Mary Jane anak Ugak', 'maryjane@sarawakcraft.example', '0125553344', 'Rumah Panjang Ugak, Batang Ai', 'Lubok Antu', '95900'],
+];
+lines.push(`INSERT INTO users (id, full_name, email, phone, address, city, postcode, state, password_hash, role) VALUES (1, 'Craft Administrator', 'admin@sarawakcraft.example', '0123456789', 'Sarawak Craft HQ, Jalan Satok', 'Kuching', '93400', 'Sarawak', ${q(hashPassword(ADMIN_PASSWORD))}, 'admin');`);
+members.forEach(([name, email, phone, address, city, postcode], index) => {
+  lines.push(`INSERT INTO users (id, full_name, email, phone, address, city, postcode, state, password_hash, role, created_at) VALUES (${index + 2}, ${q(name)}, ${q(email)}, ${q(phone)}, ${q(address)}, ${q(city)}, ${q(postcode)}, 'Sarawak', ${q(hashPassword(MEMBER_PASSWORD))}, 'member', datetime('now', '-${80 - index * 9} days'));`);
+});
+
+// Past orders over the last ~75 days. A small fixed-seed random generator keeps the output repeatable.
+let seed = 20261215;
+const random = () => {
+  seed = (seed * 1664525 + 1013904223) % 4294967296;
+  return seed / 4294967296;
+};
+const pick = (list) => list[Math.floor(random() * list.length)];
+const statuses = ['completed', 'completed', 'completed', 'completed', 'completed', 'processing', 'confirmed', 'cancelled', 'failed'];
+const methods = ['fpx', 'card', 'cod'];
+
+for (let n = 1; n <= 42; n++) {
+  const buyerIndex = Math.floor(random() * members.length);
+  const [name, , phone, address, city, postcode] = members[buyerIndex];
+  const status = statuses[Math.floor(random() * statuses.length)];
+  const daysAgo = Math.floor(random() * 75) + (status === 'processing' || status === 'confirmed' ? 0 : 1);
+  const method = pick(methods);
+  const itemCount = 1 + Math.floor(random() * 3);
+  const chosen = [];
+  while (chosen.length < itemCount) {
+    const product = pick(products);
+    if (!chosen.find((item) => item.product.id === product.id)) chosen.push({ product, quantity: 1 + Math.floor(random() * 2) });
+  }
+  const subtotal = chosen.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  const delivery = random() < 0.8 ? 'standard' : 'express';
+  const shipping = delivery === 'express' ? 15 : subtotal >= 150 ? 0 : 8;
+  const total = Math.round((subtotal + shipping) * 100) / 100;
+  const number = `SC-${String(10000000 + n * 137)}`;
+  const date = `datetime('now', '-${daysAgo} days', '-${Math.floor(random() * 20)} hours')`;
+  lines.push(
+    `INSERT INTO orders (id, number, user_id, status, subtotal, shipping_fee, total, delivery, payment_method, bank, ship_name, ship_phone, ship_address, ship_city, ship_postcode, ship_state, created_at, updated_at) VALUES (` +
+      `${n}, ${q(number)}, ${buyerIndex + 2}, ${q(status)}, ${Math.round(subtotal * 100) / 100}, ${shipping}, ${total}, ${q(delivery)}, ${q(method)}, ${q(method === 'fpx' ? 'Maybank2u' : '')}, ${q(name)}, ${q(phone)}, ${q(address)}, ${q(city)}, ${q(postcode)}, 'Sarawak', ${date}, ${date});`,
+  );
+  for (const { product, quantity } of chosen) {
+    lines.push(`INSERT INTO order_items (order_id, product_id, product_name, unit_price, quantity) VALUES (${n}, ${q(product.id)}, ${q(product.name)}, ${product.price}, ${quantity});`);
+  }
+  lines.push(`INSERT INTO order_status_history (order_id, from_status, to_status, changed_by, changed_at) VALUES (${n}, NULL, ${q(status)}, 1, ${date});`);
+}
+
+writeFileSync(new URL('../migrations/0002_seed.sql', import.meta.url), lines.join('\n') + '\n');
+console.log(`Wrote ${lines.length} lines: ${products.length} products, ${members.length + 1} users, 42 orders.`);

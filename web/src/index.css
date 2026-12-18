@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #761c19;
+  --color-burgundy: #581714;
+  --color-gold: #d9a441;
+  --color-antique: #b98535;
+  /* Text version of antique gold: #b98535 is only 3:1 on cream. */
+  --color-bronze: #7f5a1c;
+  --color-cream: #fff8ef;
+  --color-ivory: #f8efe3;
+  --color-beige: #f1e2d0;
+  --color-ink: #382018;
+  --color-cocoa: #4b3025;
+  /* Darker than the brand brown #927663 so small text passes 4.5:1 on cream, ivory and beige. */
+  --color-muted: #75604e;
+  --color-terracotta: #b86c46;
+  --color-forest: #435c43;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --font-script: "Dancing Script", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-cocoa antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply bg-maroon text-cream shadow-sm hover:bg-burgundy hover:shadow-md;
+  }
+
+  .btn-gold {
+    @apply bg-gold text-ink hover:bg-antique hover:text-cream;
+  }
+
+  .btn-outline {
+    @apply border border-maroon text-maroon hover:bg-maroon hover:text-cream;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-beige bg-white px-4 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted focus:border-gold focus:ring-2 focus:ring-gold/30;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-cocoa;
+  }
+
+  .card {
+    @apply rounded-2xl border border-beige/80 bg-white shadow-[0_8px_28px_-14px_rgba(56,32,24,0.35)];
+  }
+
+  .icon-btn {
+    @apply relative inline-flex h-9 w-9 cursor-pointer sm:h-10 sm:w-10 items-center justify-center rounded-full text-ink transition hover:bg-beige hover:text-maroon;
+  }
+
+  .badge-count {
+    @apply absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-maroon px-1 text-xs font-semibold text-cream ring-2 ring-cream;
+  }
+}
+
+.bg-lattice {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M20 2L38 20L20 38L2 20Z' fill='none' stroke='%23B98535' stroke-opacity='.13'/%3E%3C/svg%3E");
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-toast {
+  animation: toast-in 0.25s ease-out;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
