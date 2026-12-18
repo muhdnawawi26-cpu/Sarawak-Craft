@@ -25,6 +25,8 @@ export const RULES = {
   lowStock: 5, // products with this much stock or less are shown as "low stock"
   loginAttempts: 5, // R6: 5 wrong passwords lock the account for 15 minutes
   lockMinutes: 15,
+  minOrderSubtotal: 40, // R11: an order must be at least RM 40 before delivery
+  lowStockMaxPerOrder: 2, // R12: when a product is low on stock, one order may take at most 2
 };
 
 export function shippingFee(delivery, subtotal) {
