@@ -124,7 +124,6 @@ export async function listMembers(env, url) {
   });
 }
 
-//edited on 18/12/2027
 export async function setMemberStatus(request, env, admin, id) {
   const { status } = await readJson(request);
   if (!['active', 'suspended'].includes(status)) throw new HttpError(400, 'Status must be active or suspended.');
