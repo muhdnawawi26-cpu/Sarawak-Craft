@@ -18,121 +18,121 @@ erDiagram
   USERS ||--o{ ORDER_STATUS_HISTORY : "changed by"
 
   USERS {
-    int id PK
-    text full_name
-    text email UK
-    text phone
-    text address
-    text city
-    text postcode
-    text state
-    text password_hash
-    text role "CHECK member or admin"
-    text status "CHECK active or suspended"
-    int failed_logins
-    text locked_until
-    text created_at
+    INTEGER id PK "autoincrement"
+    TEXT full_name
+    TEXT email UK "stored lowercase"
+    TEXT phone
+    TEXT address
+    TEXT city
+    TEXT postcode
+    TEXT state
+    TEXT password_hash "pbkdf2 hash, never the password"
+    TEXT role "CHECK member or admin, default member"
+    TEXT status "CHECK active or suspended, default active"
+    INTEGER failed_logins "default 0"
+    TEXT locked_until "nullable"
+    TEXT created_at "default now"
   }
   SESSIONS {
-    text token_hash PK
-    int user_id FK
-    text csrf_token
-    text expires_at
-    text created_at
+    TEXT token_hash PK "SHA-256 of the cookie token"
+    INTEGER user_id FK "ON DELETE CASCADE"
+    TEXT csrf_token
+    TEXT expires_at
+    TEXT created_at "default now"
   }
   CATEGORIES {
-    int id PK
-    text slug UK
-    text name UK
-    text description
-    text image
+    INTEGER id PK "autoincrement"
+    TEXT slug UK
+    TEXT name UK
+    TEXT description "default empty"
+    TEXT image "default empty"
   }
   ARTISANS {
-    text id PK
-    text name
-    text craft
-    text location
+    TEXT id PK "text slug"
+    TEXT name
+    TEXT craft
+    TEXT location
   }
   PRODUCTS {
-    text id PK
-    int category_id FK
-    text artisan_id FK "nullable"
-    text name "UNIQUE with category_id"
-    text description
-    real price "CHECK 0 to 99999.99"
-    int stock "CHECK 0 to 9999, stops overselling"
-    text image
-    int available "CHECK 0 or 1"
-    text materials
-    text size
-    int featured "CHECK 0 or 1"
-    real rating
-    int reviews_count
-    text created_at
+    TEXT id PK "text slug used in URLs"
+    INTEGER category_id FK "UNIQUE together with name"
+    TEXT artisan_id FK "nullable"
+    TEXT name "UNIQUE together with category_id"
+    TEXT description
+    REAL price "CHECK above 0 and at most 99999.99"
+    INTEGER stock "CHECK 0 to 9999, stops overselling"
+    TEXT image
+    INTEGER available "CHECK 0 or 1, default 1"
+    TEXT materials "default empty"
+    TEXT size "default empty"
+    INTEGER featured "CHECK 0 or 1, default 0"
+    REAL rating "default 0"
+    INTEGER reviews_count "default 0"
+    TEXT created_at "default now"
   }
   TAGS {
-    int id PK
-    text name UK
+    INTEGER id PK "autoincrement"
+    TEXT name UK
   }
   PRODUCT_TAGS {
-    text product_id PK,FK
-    int tag_id PK,FK
+    TEXT product_id PK, FK "ON DELETE CASCADE"
+    INTEGER tag_id PK, FK "ON DELETE CASCADE"
   }
   ORDERS {
-    int id PK
-    text number UK
-    int user_id FK
-    text status "CHECK 6 allowed values"
-    real subtotal
-    real shipping_fee
-    real total
-    text delivery "CHECK standard or express"
-    text payment_method "CHECK fpx, card or cod"
-    text bank "only used for fpx"
-    text ship_name "address copied at checkout"
-    text ship_phone
-    text ship_address
-    text ship_city
-    text ship_postcode
-    text ship_state
-    text notes
-    text created_at
-    text updated_at
+    INTEGER id PK "autoincrement"
+    TEXT number UK "e.g. SC-XXXXXX"
+    INTEGER user_id FK "NOT NULL"
+    TEXT status "CHECK pending_payment, confirmed, processing, completed, cancelled, failed"
+    REAL subtotal
+    REAL shipping_fee
+    REAL total "snapshot of subtotal plus shipping_fee"
+    TEXT delivery "CHECK standard or express"
+    TEXT payment_method "CHECK fpx, card or cod"
+    TEXT bank "default empty, used for fpx"
+    TEXT ship_name "delivery details copied at checkout"
+    TEXT ship_phone
+    TEXT ship_address
+    TEXT ship_city
+    TEXT ship_postcode
+    TEXT ship_state
+    TEXT notes "default empty"
+    TEXT created_at "default now"
+    TEXT updated_at "default now"
   }
   ORDER_ITEMS {
-    int id PK
-    int order_id FK "UNIQUE with product_id"
-    text product_id FK
-    text product_name "copied at purchase"
-    real unit_price "copied at purchase"
-    int quantity "CHECK 1 or more"
+    INTEGER id PK "autoincrement"
+    INTEGER order_id FK "ON DELETE CASCADE, UNIQUE together with product_id"
+    TEXT product_id FK "NOT NULL, UNIQUE together with order_id, no ON DELETE CASCADE"
+    TEXT product_name "copied at purchase"
+    REAL unit_price "copied at purchase"
+    INTEGER quantity "CHECK 1 or more"
   }
   ORDER_STATUS_HISTORY {
-    int id PK
-    int order_id FK
-    text from_status
-    text to_status
-    int changed_by FK "nullable, NULL = system"
-    text changed_at
+    INTEGER id PK "autoincrement"
+    INTEGER order_id FK "ON DELETE CASCADE"
+    TEXT from_status "nullable, NULL for the first entry"
+    TEXT to_status
+    INTEGER changed_by FK "nullable, NULL for system changes"
+    TEXT changed_at "default now"
   }
   AUDIT_LOG {
-    int id PK
-    int admin_id FK
-    text action
-    text entity
-    text entity_id
-    text old_value
-    text new_value
-    text created_at
+    INTEGER id PK "autoincrement"
+    INTEGER admin_id FK "NOT NULL"
+    TEXT action "e.g. product.price, order.status"
+    TEXT entity
+    TEXT entity_id
+    TEXT old_value "nullable"
+    TEXT new_value "nullable"
+    TEXT created_at "default now"
   }
   EMAIL_LOG {
-    int id PK
-    int user_id FK "nullable"
-    text to_email
-    text subject
-    text body
-    text status "CHECK sent, logged or failed"
-    text created_at
+    INTEGER id PK "autoincrement"
+    INTEGER user_id FK "nullable"
+    TEXT to_email
+    TEXT subject
+    TEXT body
+    TEXT status "CHECK sent, logged or failed"
+    TEXT created_at "default now"
   }
 ```
 
@@ -142,7 +142,7 @@ erDiagram
 |---|---|
 | One-to-many | `categories` → `products`, `artisans` → `products`, `users` → `orders`, `orders` → `order_items` |
 | Many-to-many | `products` ↔ `tags` through the join table `product_tags` |
-| Audit log | `audit_log` records every price, stock, availability and order-status change with the old and new value |
+| Audit log | `audit_log` records price, stock, availability, and order-status changes (plus admin member-status, category CRUD, and product create/update actions) with old/new values where applicable |
 
 ## Why some columns look the way they do
 
