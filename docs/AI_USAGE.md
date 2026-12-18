@@ -6,16 +6,16 @@
 
 | Member | Student ID | Signature | Date |
 |---|---|---|---|
-| Awi | *(id)* | | |
+| Nawawi | *(id)* | | |
 | Izzati | *(id)* | | |
-| Nessa | *(id)* | | |
-| Azi | *(id)* | | |
+| Vanessa | *(id)* | | |
+| Azizah | *(id)* | | |
 | Trisha | *(id)* | | |
 | Harith | *(id)* | | |
-| Cass | *(id)* | | |
-| Xav | *(id)* | | |
+| Cassidy | *(id)* | | |
+| Xaviee | *(id)* | | |
 
-Each member sends their own AI log entries to Xav by Sat 19 Dec (see [TASK_DIVISION.md](TASK_DIVISION.md)). Anything AI helped write, the member must be able to explain and modify.
+Each member sends their own AI log entries to Xavier by Sat 19 Dec (see [TASK_DIVISION.md](TASK_DIVISION.md)). Anything AI helped write, the member must be able to explain and modify.
 
 ## 2. AI usage log
 
@@ -31,7 +31,7 @@ Each member sends their own AI log entries to Xav by Sat 19 Dec (see [TASK_DIVIS
 ## 3. Verification: how the AI output was checked, tested and changed
 
 * **Read and understand.** Every file was read before it was kept. Each member must be able to trace *browser → request → server logic → SQL → response/UI* (the trace for checkout is written out in `docs/ARCHITECTURE.md`).
-* **Automated tests.** 24 API tests (`npm test`) cover browsing, registration and hashing, cart totals, checkout, admin changes, boundary values, authorization, CSRF, SQL injection, overselling by two simultaneous buyers, rollback, order-status rules and error handling. See `docs/TESTING.md`.
+* **Automated tests.** 25 API tests (`npm test`) cover browsing, registration and hashing, cart totals, checkout, admin changes, boundary values, authorization, CSRF, SQL injection, overselling by two simultaneous buyers, rollback, order-status rules and error handling. See `docs/TESTING.md`.
 * **Browser test.** A headless Chrome run walks the shop, registration, checkout, receipt, account and the admin dashboard, and checks for console errors and mobile overflow.
 * **Changes made after the first AI draft** (examples): LIKE escaping was switched to a single safe character after a SQL error was caught in testing; the express delivery fee was aligned between server and page; the dashboard chart options were moved out of the component because they rebuilt the charts on every render; the checkout card box was removed on request. A stored-XSS test written for the brief failed (a product name containing `<script>` was accepted), so `<` and `>` are now refused in addresses, cities and product text in `shared/validation.js`.
 * **Security review.** Queries use placeholders only; the session cookie flags, CSRF token, password hashing and upload checks were exercised by tests `S1`–`S4` and `E3`.
