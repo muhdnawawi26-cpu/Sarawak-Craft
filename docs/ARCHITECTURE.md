@@ -78,7 +78,8 @@ stateDiagram-v2
 | R8 | A category that still has products cannot be deleted | `routes/admin.js#deleteCategory` |
 | R9 | A member can cancel only while the order is pending payment or confirmed | `lib/rules.js#MEMBER_CAN_CANCEL` |
 | R10 | Product name is unique inside its category | `routes/admin.js#checkProductRefs` |
-| L1, L2 | **To be filled in with the two rules assigned by the lecturer** | – |
+| R11 | An order must be at least RM 40 before delivery | `routes/orders.js#checkout`, `lib/rules.js` |
+| R12 | When a product has 5 or fewer left, one order may take at most 2 of it | `routes/orders.js#checkout`, `lib/rules.js` |
 
 ## Security measures
 
