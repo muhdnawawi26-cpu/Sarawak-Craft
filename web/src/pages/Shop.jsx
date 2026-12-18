@@ -146,6 +146,8 @@ export default function Shop() {
             <p className="text-sm text-muted" aria-live="polite">
               {status === 'loading' ? (
                 'Loading…'
+              ) : status === 'error' ? (
+                'Unable to load count'
               ) : (
                 <>
                   <span className="font-semibold text-ink">{result.total}</span> {result.total === 1 ? 'product' : 'products'}
@@ -202,7 +204,7 @@ export default function Shop() {
             </div>
           )}
 
-          {result.pages > 1 && (
+          {status !== 'error' && result.pages > 1 && (
             <nav aria-label="Pages" className="mt-10 flex items-center justify-center gap-2">
               <button
                 type="button"
