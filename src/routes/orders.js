@@ -71,10 +71,18 @@ export async function checkout(request, env, session) {
       const left = product.stock === 0 ? 'sold out' : `only ${product.stock} left`;
       throw new HttpError(409, `Sorry, ${product.name} is ${left}.`);
     }
+    // R12: when only a few are left, one order may take at most 2, so more shoppers get a chance.
+    if (product.stock <= RULES.lowStock && quantity > RULES.lowStockMaxPerOrder) {
+      throw new HttpError(409, `Only a few ${product.name} are left, so you can buy at most ${RULES.lowStockMaxPerOrder} per order.`);
+    }
     lines.push({ product, quantity });
     subtotal += product.price * quantity;
   }
   subtotal = money(subtotal);
+  // R11: small orders are not worth the delivery cost, so the minimum is RM 40 before delivery.
+  if (subtotal < RULES.minOrderSubtotal) {
+    throw new HttpError(409, `The minimum order is RM ${RULES.minOrderSubtotal} before delivery. Your items come to RM ${subtotal.toFixed(2)}.`);
+  }
   const fee = shippingFee(body.delivery, subtotal);
   const total = money(subtotal + fee);
 
