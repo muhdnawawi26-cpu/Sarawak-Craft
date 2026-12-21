@@ -5,7 +5,7 @@ Roles follow [TASK_DIVISION.md](TASK_DIVISION.md). The Git history (`git log --a
 | Member | Student ID | Role | Main parts | Example files | Tests | Report section | Commits |
 |---|---|---|---|---|---|---|---|
 | Awi | *(id)* | Tech lead and deployment | Hosting, HTTPS, Git setup, packaging, walkthroughs | `wrangler.jsonc`, `web/public/_headers`, `README.md` | none | 9 | |
-| Izzati | *(id)* | Report editor, accounts and validation | Register, login, profile, field rules, password hashing, report editing | `src/routes/auth.js`, `src/lib/auth.js`, `shared/validation.js`, `web/src/pages/Auth.jsx` | F2, B1 | 1, 2, 10 | |
+| Izzati | *(id)* | Report editor, accounts and validation | Register, login, profile, field rules, password hashing, report editing | `src/routes/auth.js`, `src/lib/auth.js`, `shared/validation.js`, `web/src/pages/Auth.jsx` | F2, B1 | 1, 2, 10 | `fe863d7` (test evidence) |
 | Nessa | *(id)* | Database | ERD, schema, keys, audit log, queries | `migrations/`, `docs/ERD.md`, `docs/database-export.sql` | B3 | 3 | |
 | Azi | *(id)* | Checkout and business rules | Order states, atomic checkout, rollback, overselling, business rules | `src/routes/orders.js`, `src/lib/orders.js`, `src/lib/rules.js`, `shared/orderStatus.js` | F4, T1, T2 | 4 | |
 | Trisha | *(id)* | Security | SQL injection, XSS, CSRF, sessions, server role checks | `src/lib/http.js`, `src/lib/auth.js`, `src/index.js` | S1, S2, S3, B2 | 7 | |
