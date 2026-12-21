@@ -69,7 +69,7 @@ This report has four parts: the signed acknowledgement, the AI usage log, how AI
 | Cassidy | Ran all live tests and made the pass/fail decisions herself. Confirmed the stock and order status changes in the admin pages and audit log, the 409 response to the second cancel request, the dashboard totals before and after filtering, and the creation and removal of the temporary category. Not checked live: the member's view of the F5 changes, a future-date dashboard filter, and the duplicate-name, category-in-use and member-suspension rules. |
 | Azizah | **[Azizah: to add]** |
 | Trisha | **[Trisha: to add]** |
-| Xavier | Ran the E2 offline test on the live site, and corrected the drafted E2 steps and result in `docs/TESTING.md` to match what the page showed. |
+| Xavier | Ran `npm test` on his own laptop on 22 Dec 2026 (25 passed, 0 failed), including the E1 rollback test. Ran the E2 offline test on the live site, and corrected the drafted E2 steps and result in `docs/TESTING.md` to match what the page showed. |
 
 **Changes made to AI output after testing:**
 
