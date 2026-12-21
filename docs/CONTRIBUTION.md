@@ -1,29 +1,51 @@
 # Contribution Statement
 
-Roles follow [TASK_DIVISION.md](TASK_DIVISION.md). The Git history (`git log --author`) is the evidence the lecturer will inspect, so every member must make real commits in their own area. Fill in the Student ID and Commits columns from the real history; do not estimate them.
+**Group:** Group 11 · **Project:** Sarawak Craft (TMN3223 Web Application Development)
+**Git repository:** https://github.com/muhdnawawi26-cpu/Sarawak-Craft
+**Deployed URL:** https://sarawakcraft.nwwi.workers.dev
 
-| Member | Student ID | Role | Main parts | Example files | Tests | Report section | Commits |
-|---|---|---|---|---|---|---|---|
-| Awi | *(id)* | Tech lead and deployment | Hosting, HTTPS, Git setup, packaging, walkthroughs | `wrangler.jsonc`, `web/public/_headers`, `README.md` | none | 9 | |
-| Izzati | *(id)* | Report editor, accounts and validation | Register, login, profile, field rules, password hashing, report editing | `src/routes/auth.js`, `src/lib/auth.js`, `shared/validation.js`, `web/src/pages/Auth.jsx` | F2, B1 | 1, 2, 10 | `fe863d7` (test evidence) |
-| Nessa | *(id)* | Database | ERD, schema, keys, audit log, queries | `migrations/`, `docs/ERD.md`, `docs/database-export.sql` | B3 | 3 | |
-| Azi | *(id)* | Checkout and business rules | Order states, atomic checkout, rollback, overselling, business rules | `src/routes/orders.js`, `src/lib/orders.js`, `src/lib/rules.js`, `shared/orderStatus.js` | F4, T1, T2 | 4 | |
-| Trisha | *(id)* | Security | SQL injection, XSS, CSRF, sessions, server role checks | `src/lib/http.js`, `src/lib/auth.js`, `src/index.js` | S1, S2, S3, B2 | 7 | |
-| Harith | *(id)* | Front end and AJAX | Responsive layout, search and filters, cart, `fetch()` feature | `web/src/pages/Shop.jsx`, `web/src/components/CartDrawer.jsx`, `web/src/api.js` | F1, F3 | 5 | |
-| Cass | *(id)* | Admin and analytics | Product, stock and order admin, dashboard charts and filters | `src/routes/admin.js`, `web/src/pages/admin/`, `web/src/components/Chart.jsx` | F5 | 6 | |
-| Xav | *(id)* | Testing lead and AI report | Test report, error handling, AI and Third-Party Usage Report, this statement | `test/api.test.mjs`, `docs/TESTING.md`, `docs/AI_USAGE.md` | E1, E2 | 8 | |
+Roles follow [TASK_DIVISION.md](TASK_DIVISION.md). The commits below are taken from the Git history on 22 December 2026, up to commit `3d63942`.
 
-Group name: *(group name)*  ·  Git link: *(repository URL)*  ·  Deployed URL: https://sarawakcraft.nwwi.workers.dev
+## 1. Roles
 
-Signed off by all members:
+| Member | Role | Area responsible for | Tests | Report section |
+|---|---|---|---|---|
+| Nawawi (Awi) | Tech lead and deployment | Hosting, HTTPS, Git setup, packaging, code walkthroughs | – | 9 |
+| Izzati | Report editor, accounts and validation | Registration, login, profile, field rules, password hashing | F2, B1 | 1, 2, 10 |
+| Vanessa (Nessa) | Database | ERD, schema, keys, audit log, queries | B3 | 3 |
+| Azizah (Azi) | Checkout and business rules | Order states, atomic checkout, rollback, overselling, business rules | F4, T1, T2 | 4 |
+| Trisha | Security | SQL injection, XSS, CSRF, sessions, server role checks | S1, S2, S3, B2 | 7 |
+| Harith | Front end and AJAX | Responsive layout, search and filters, cart, `fetch()` feature | F1, F3 | 5 |
+| Cassidy (Cass) | Admin and analytics | Product, stock and order admin, dashboard charts and filters | F5 | 6 |
+| Xavier (Xav) | Testing lead and AI report | Testing report, error handling, AI and Third-Party Usage Report, this statement | E1, E2 | 8 |
+
+## 2. Work shown in the Git history
+
+The first commit (`e1cb54a`, by Nawawi) contains the initial version of the whole application. The other commits are changes made after it.
+
+| Member | Git username | Commits | Work committed |
+|---|---|---|---|
+| Nawawi | Awi | 2 | Initial application (`e1cb54a`); HTTPS redirect, HSTS header and Log Out options (`ad56982`) |
+| Izzati | nuramizz281 | 2 | F2 and B1 test evidence (`fe863d7`); contribution record (`53f26a6`) |
+| Vanessa | vanessajeffery | 5 | ERD document (`c26cc5b`, `b7e71a7`); ERD image (`0ffe087`); AI usage document edits (`b112b33`, `d26f128`) |
+| Azizah | azizahh | 10 | Business rules R11 and R12 (`49acd9b`, `975e452`); test T4 (`093ddba`); test script (`bc5dd7b`); documentation updates (`cc5792e`, `5a06a4d`, `635e6d8`, `66bc0fb`, `1180be0`, `205706b`) |
+| Trisha | **[Trisha: username]** | **[number]** | **[Trisha: commits]** |
+| Harith | rednecksea | 3 | Shop error state (`c338e19`); Try Again button (`33bfcc4`); Newest and Name sort options (`e5a5c13`) |
+| **[Harith or Cassidy: confirm whose account]** | BogosBinted | 3 | Member suspension update in `src/routes/admin.js` (`d26fb53`, `e700c7f`, `25d8115`) |
+| Cassidy | **[Cassidy: username]** | **[number]** | **[Cassidy: commits]** |
+| Xavier | Xvier05 | 7 | E2 evidence and test record (`97392e4`, `b110540`, `95cc7e6`, `914cf44`); AI usage report (`0bab639`); E1 evidence (`ddcd3d9`); results of the 25 automated tests (`3d63942`) |
+
+## 3. Sign-off
+
+We confirm that this statement is accurate and matches the Git history.
 
 | Member | Signature | Date |
 |---|---|---|
-| Awi | | |
+| Nawawi | | |
 | Izzati | | |
-| Nessa | | |
-| Azi | | |
+| Vanessa | | |
+| Azizah | | |
 | Trisha | | |
 | Harith | | |
-| Cass | | |
-| Xav | | |
+| Cassidy | | |
+| Xavier | | |

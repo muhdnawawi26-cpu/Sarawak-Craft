@@ -2,36 +2,36 @@
 > sarawak-craft@1.0.0 test
 > node --test --test-reporter=spec test/api.test.mjs
 
-[32m✔ F1 browse and search: keyword, category and price filters, sorting, pagination [90m(97.1411ms)[39m[39m
-[32m✔ F2 registration, login, profile edit and logout; password stored as a hash [90m(2655.3544ms)[39m[39m
-[32m✔ F3 cart and checkout: a public user must log in; the server totals the cart correctly [90m(88.6564ms)[39m[39m
-[32m✔ F4 checkout and receipt: order status, stock reduced, receipt and email [90m(288.3021ms)[39m[39m
-[32m✔ F5 admin management: price, stock and status changes reach the member and the audit log [90m(272.9495ms)[39m[39m
-[32m✔ B1 password boundary: 9 characters and missing character types are rejected, 10 is accepted [90m(103.7691ms)[39m[39m
-[32m✔ B2 contact fields: phone, postcode, name, email and duplicate email [90m(235.734ms)[39m[39m
-[32m✔ B3 product fields: price, stock, name and description limits [90m(186.2286ms)[39m[39m
-[32m✔ S1 authorization: admin API refuses visitors and members, member cannot read another order [90m(224.0697ms)[39m[39m
-[32m✔ S2 CSRF: a request without the security token or from another site is blocked [90m(117.3507ms)[39m[39m
-[32m✔ S3 injection: SQL injection and script tags are treated as plain text [90m(40.0925ms)[39m[39m
-[32m✔ S4 sessions: five wrong passwords lock the account, passwords never appear in responses [90m(498.3656ms)[39m[39m
-[32m✔ T1 overselling: two members buy the last unit at the same moment, only one succeeds [90m(234.5257ms)[39m[39m
-[32m✔ T2 transaction rollback: if the second item is short, nothing is saved and no stock changes [90m(308.5555ms)[39m[39m
-[32m✔ T3 order flow: invalid status moves are rejected, cancelling gives the stock back [90m(351.4ms)[39m[39m
-[32m✔ T4 business rules R11 and R12: minimum order RM 40, at most 2 of a low-stock product [90m(261.1551ms)[39m[39m
-[32m✔ E1 bad requests get clear errors without technical details [90m(115.8718ms)[39m[39m
-[32m✔ E2 not found and wrong method: 404 / 405 with a short message and no stack trace [90m(23.7262ms)[39m[39m
-[32m✔ E3 image upload: only real JPG/PNG/WebP under 2 MB, stored under a server-chosen name [90m(117.7034ms)[39m[39m
-[32m✔ B1-brief registration: bad email, bad phone, 9-character password, mismatched confirmation [90m(50.8591ms)[39m[39m
-[32m✔ B2-brief cart quantity: 0, negative and above stock are refused on the server [90m(212.2477ms)[39m[39m
-[32m✔ S2-brief stored XSS: script text in a product or profile field is refused or stored only as text [90m(157.4908ms)[39m[39m
-[32m✔ E1-brief checkout fails midway: a later item fails, nothing is saved and every stock is unchanged [90m(224.4473ms)[39m[39m
-[32m✔ D1 dashboard: live totals, charts data and working filters [90m(125.8981ms)[39m[39m
-[32m✔ D2 admin lists: members filter and pagination, orders filter, category rules [90m(286.1414ms)[39m[39m
-[34mℹ tests 25[39m
-[34mℹ suites 0[39m
-[34mℹ pass 25[39m
-[34mℹ fail 0[39m
-[34mℹ cancelled 0[39m
-[34mℹ skipped 0[39m
-[34mℹ todo 0[39m
-[34mℹ duration_ms 7339.6396[39m
+✔ F1 browse and search: keyword, category and price filters, sorting, pagination (97.1411ms)
+✔ F2 registration, login, profile edit and logout; password stored as a hash (2655.3544ms)
+✔ F3 cart and checkout: a public user must log in; the server totals the cart correctly (88.6564ms)
+✔ F4 checkout and receipt: order status, stock reduced, receipt and email (288.3021ms)
+✔ F5 admin management: price, stock and status changes reach the member and the audit log (272.9495ms)
+✔ B1 password boundary: 9 characters and missing character types are rejected, 10 is accepted (103.7691ms)
+✔ B2 contact fields: phone, postcode, name, email and duplicate email (235.734ms)
+✔ B3 product fields: price, stock, name and description limits (186.2286ms)
+✔ S1 authorization: admin API refuses visitors and members, member cannot read another order (224.0697ms)
+✔ S2 CSRF: a request without the security token or from another site is blocked (117.3507ms)
+✔ S3 injection: SQL injection and script tags are treated as plain text (40.0925ms)
+✔ S4 sessions: five wrong passwords lock the account, passwords never appear in responses (498.3656ms)
+✔ T1 overselling: two members buy the last unit at the same moment, only one succeeds (234.5257ms)
+✔ T2 transaction rollback: if the second item is short, nothing is saved and no stock changes (308.5555ms)
+✔ T3 order flow: invalid status moves are rejected, cancelling gives the stock back (351.4ms)
+✔ T4 business rules R11 and R12: minimum order RM 40, at most 2 of a low-stock product (261.1551ms)
+✔ E1 bad requests get clear errors without technical details (115.8718ms)
+✔ E2 not found and wrong method: 404 / 405 with a short message and no stack trace (23.7262ms)
+✔ E3 image upload: only real JPG/PNG/WebP under 2 MB, stored under a server-chosen name (117.7034ms)
+✔ B1-brief registration: bad email, bad phone, 9-character password, mismatched confirmation (50.8591ms)
+✔ B2-brief cart quantity: 0, negative and above stock are refused on the server (212.2477ms)
+✔ S2-brief stored XSS: script text in a product or profile field is refused or stored only as text (157.4908ms)
+✔ E1-brief checkout fails midway: a later item fails, nothing is saved and every stock is unchanged (224.4473ms)
+✔ D1 dashboard: live totals, charts data and working filters (125.8981ms)
+✔ D2 admin lists: members filter and pagination, orders filter, category rules (286.1414ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7339.6396
