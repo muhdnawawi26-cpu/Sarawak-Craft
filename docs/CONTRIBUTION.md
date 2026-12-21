@@ -31,8 +31,7 @@ The first commit (`e1cb54a`, by Nawawi) contains the initial version of the whol
 | Azizah | azizahh | 10 | Business rules R11 and R12 (`49acd9b`, `975e452`); test T4 (`093ddba`); test script (`bc5dd7b`); documentation updates (`cc5792e`, `5a06a4d`, `635e6d8`, `66bc0fb`, `1180be0`, `205706b`) |
 | Trisha | **[Trisha: username]** | **[number]** | **[Trisha: commits]** |
 | Harith | rednecksea | 3 | Shop error state (`c338e19`); Try Again button (`33bfcc4`); Newest and Name sort options (`e5a5c13`) |
-| **[Harith or Cassidy: confirm whose account]** | BogosBinted | 3 | Member suspension update in `src/routes/admin.js` (`d26fb53`, `e700c7f`, `25d8115`) |
-| Cassidy | **[Cassidy: username]** | **[number]** | **[Cassidy: commits]** |
+| Cassidy | BogosBinted | 3 | Member suspension update in `src/routes/admin.js` (`d26fb53`, `e700c7f`, `25d8115`) |
 | Xavier | Xvier05 | 7 | E2 evidence and test record (`97392e4`, `b110540`, `95cc7e6`, `914cf44`); AI usage report (`0bab639`); E1 evidence (`ddcd3d9`); results of the 25 automated tests (`3d63942`) |
 
 ## 3. Sign-off
