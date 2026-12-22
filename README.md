@@ -1,7 +1,7 @@
 # Sarawak Craft
 
 A mock online store for handmade Sarawak crafts (pua kumbu, beadwork, woven products, wood carvings, pottery, souvenirs).
-Built for the TMT3693 / TMN3223 Web Application Development final assessment.
+Built for the TMN3223 Web Application Development final assessment.
 
 * **Live site:** https://sarawakcraft.nwwi.workers.dev
 * **Source:** React + Vite + Tailwind (front end), a Cloudflare Worker (server), Cloudflare D1 (SQLite database)
