@@ -4,7 +4,7 @@
 **Git repository:** https://github.com/muhdnawawi26-cpu/Sarawak-Craft
 **Deployed URL:** https://sarawakcraft.nwwi.workers.dev
 
-Roles follow [TASK_DIVISION.md](TASK_DIVISION.md). The commits below are taken from the Git history on 22 December 2026, up to commit `3d63942`.
+Roles follow [TASK_DIVISION.md](TASK_DIVISION.md). The commits below are taken from the Git history on 22 December 2026, up to commit `39c95d3`.
 
 ## 1. Roles
 
@@ -25,14 +25,14 @@ The first commit (`e1cb54a`, by Nawawi) contains the initial version of the whol
 
 | Member | Git username | Commits | Work committed |
 |---|---|---|---|
-| Nawawi | Awi | 2 | Initial application (`e1cb54a`); HTTPS redirect, HSTS header and Log Out options (`ad56982`) |
+| Nawawi | Awi, Nawawi Zakaria | 3 | Initial application (`e1cb54a`); HTTPS redirect, HSTS header and Log Out options (`ad56982`); README update (`81f99b3`) |
 | Izzati | nuramizz281 | 2 | F2 and B1 test evidence (`fe863d7`); contribution record (`53f26a6`) |
 | Vanessa | vanessajeffery | 5 | ERD document (`c26cc5b`, `b7e71a7`); ERD image (`0ffe087`); AI usage document edits (`b112b33`, `d26f128`) |
 | Azizah | azizahh | 10 | Business rules R11 and R12 (`49acd9b`, `975e452`); test T4 (`093ddba`); test script (`bc5dd7b`); documentation updates (`cc5792e`, `5a06a4d`, `635e6d8`, `66bc0fb`, `1180be0`, `205706b`) |
-| Trisha | **[Trisha: username]** | **[number]** | **[Trisha: commits]** |
+| Trisha | jasminetrisha0731-wq | 2 | Security, image upload and cart quantity test evidence (`c002409`, `39c95d3`) |
 | Harith | rednecksea | 3 | Shop error state (`c338e19`); Try Again button (`33bfcc4`); Newest and Name sort options (`e5a5c13`) |
 | Cassidy | BogosBinted | 3 | Member suspension update in `src/routes/admin.js` (`d26fb53`, `e700c7f`, `25d8115`) |
-| Xavier | Xvier05 | 7 | E2 evidence and test record (`97392e4`, `b110540`, `95cc7e6`, `914cf44`); AI usage report (`0bab639`); E1 evidence (`ddcd3d9`); results of the 25 automated tests (`3d63942`) |
+| Xavier | Xvier05 | 15 | E1 and E2 tests and records (`97392e4`, `b110540`, `95cc7e6`, `914cf44`, `ddcd3d9`); results of the 25 automated tests (`3d63942`); AI usage report (`0bab639`, `72d8e2d`); contribution statement (`92494e4`, `883592f`); uploading screenshots collected from Azizah, Cassidy, Harith and Vanessa and linking them in the testing report (`727b46e`, `9031fc5`, `702e635`, `eaa2d12`, `1637ced`) |
 
 ## 3. Sign-off
 
